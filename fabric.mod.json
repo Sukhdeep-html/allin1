@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sukhdeeps_all_in_1",
+  "version": "${version}",
+  "name": "Sukhdeep's All in 1",
+  "description": "FPS boost, shulker display (Ctrl+B / Ctrl+Shift+V) and crystal + anchor optimizer in one client mod.",
+  "authors": ["Sukhdeep"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.sukhdeep.allinone.AllInOneMod"]
+  },
+  "mixins": ["sukhdeeps_all_in_1.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
