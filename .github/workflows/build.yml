@@ -8,6 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Arrange files into folders
+        run: |
+          P=src/main/java/dev/sukhdeep/allinone
+          mkdir -p $P/mixin src/main/resources
+          mv AllInOneMod.java Config.java FpsBoost.java ShulkerPreview.java $P/
+          mv HandledScreenAccessor.java ParticleManagerMixin.java ClientPlayerInteractionManagerMixin.java $P/mixin/
+          mv fabric.mod.json sukhdeeps_all_in_1.mixins.json src/main/resources/
+          find src -type f
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -16,7 +24,9 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: gradle build --no-daemon
+      - name: Show jar contents
+        run: unzip -l build/libs/sukhdeeps-all-in-1-1.0.0.jar
       - uses: actions/upload-artifact@v4
         with:
           name: sukhdeeps-all-in-1
-          path: build/libs/*.jar
+          path: build/libs/sukhdeeps-all-in-1-1.0.0.jar
